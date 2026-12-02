@@ -1,10 +1,10 @@
 name: refresh-data
 
-# Rebuilds the CTS URN library index (data/editions.tsv) from the Perseus
-# catalog. Texts are NOT stored in the repo: the app live-fetches TEI-XML
-# from PerseusDL/canonical-greekLit and canonical-latinLit and converts it
-# in the browser. Run on demand (Actions -> refresh-data) or when the
-# subsets change.
+# Vendors the pinned PerseusTSV edition index (data/editions.jsonl) and
+# validates the curated subsets. Texts themselves are fetched by the app
+# from the pinned PerseusTSV release; this workflow only refreshes the
+# vendored index. Run on demand (Actions -> refresh-data) or when the
+# subsets or data tooling change.
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ on:
       - "tools/build_library.py"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   refresh:
@@ -26,20 +26,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Rebuild full library index (all Scaife editions)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/build_library.py index --full
+      - name: Vendor the pinned PerseusTSV index
+        run: python3 tools/build_library.py import-index
 
       - name: Validate curated subsets
         run: python3 tools/build_library.py check-subsets
 
       - name: Commit refreshed index
         run: |
-          git add data/editions.tsv data/abbreviations.tsv subsets/index.json
+          git add data/editions.jsonl subsets/index.json
           if git diff --cached --quiet; then
             echo "No index changes."
           else
-            git commit --no-verify -m "Refresh library index"
+            git commit -m "Refresh library index"
             git push
           fi

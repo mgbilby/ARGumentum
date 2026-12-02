@@ -25,6 +25,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -199,17 +200,48 @@ def collect_index(targets):
     return rows
 
 
+PINNED_INDEX_RE = re.compile(r'ARG_INDEX_REMOTE\s*=\s*"([^"]+)"')
+
+
+def pinned_index_url():
+    """The PerseusTSV index URL the app itself is pinned to
+    (ARG_INDEX_REMOTE in assets/data-source.js) - single source of truth."""
+    src = os.path.join(REPO_ROOT, "assets", "data-source.js")
+    try:
+        with open(src, encoding="utf-8") as f:
+            m = PINNED_INDEX_RE.search(f.read())
+    except OSError:
+        return None
+    return m.group(1) if m else None
+
+
 def import_index(index_path):
     """Vendor PerseusTSV's data_index.jsonl as data/editions.jsonl.
 
     One {status, cts_urn, kind, lang, work_urn, label} JSON object per line,
     no header; copied verbatim so the app consumes the upstream index as-is
     (the loaders filter status==="ingested" and read layer fields).
+
+    Source order: --index PATH, a local PerseusTSV clone, then the pinned
+    remote index (so CI runners with no clone can refresh the vendor).
     """
     if not index_path:
-        index_path = os.path.join(perseus_tsv_root(), "data_index.jsonl")
-    if not os.path.exists(index_path):
-        raise SystemExit(f"data_index.jsonl not found: {index_path}")
+        try:
+            index_path = os.path.join(perseus_tsv_root(), "data_index.jsonl")
+        except SystemExit:
+            index_path = None
+    if index_path and os.path.exists(index_path):
+        pass
+    else:
+        url = pinned_index_url()
+        if not url:
+            raise SystemExit(
+                "data_index.jsonl not found: no --index, no PerseusTSV clone, "
+                "and no pinned ARG_INDEX_REMOTE in assets/data-source.js")
+        print(f"fetching pinned index: {url}")
+        fd, index_path = tempfile.mkstemp(suffix=".jsonl")
+        with urllib.request.urlopen(url) as r, os.fdopen(fd, "wb") as out:
+            shutil.copyfileobj(r, out)
     lines = []
     with open(index_path, encoding="utf-8") as f:
         for line in f:
