@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGumentum — Annotated Reading</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="alternate icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="toolbar no-print">
+    <div class="toolbar-row">
+      <span class="crumb"><a href="index.html">← Home</a></span>
+      <span class="crumb" id="work-crumb"></span>
+      <label style="margin-left: 5pt">language
+        <select id="lang-select" aria-label="Text language">
+          <option value="grc">grc</option>
+          <option value="lat">lat</option>
+          <option value="eng">eng</option>
+          <option value="fre">fre</option>
+          <option value="ger">ger</option>
+          <option value="ita">ita</option>
+        </select></label>
+      <label>ed
+        <select id="edition-select" aria-label="Edition"></select></label>
+      <label>paper
+        <select id="paper-size" aria-label="Paper size">
+          <option value="letter">8.5×11</option>
+          <option value="a4">A4</option>
+        </select></label>
+    </div>
+    <div class="toolbar-row">
+      <label>text font
+        <select id="text-font-select" aria-label="Text font size">
+          <option value="11">11pt</option>
+          <option value="12" selected>12pt</option>
+          <option value="13">13pt</option>
+        </select></label>
+      <label>notes font
+        <select id="notes-font-select" aria-label="Notes font size">
+          <option value="8">8pt</option>
+          <option value="9">9pt</option>
+          <option value="10" selected>10pt</option>
+          <option value="11">11pt</option>
+          <option value="12">12pt</option>
+          <option value="14">14pt</option>
+        </select></label>
+      <button class="ghost-btn" id="clear-headers">clear headers</button>
+      <button class="ghost-btn" id="clear-notes">clear notes</button>
+      <button class="ghost-btn" id="print-btn">pdf-gen</button>
+    </div>
+    <div class="toolbar-row" id="range-toolbar">
+      <span class="adjust-passage">Adjust passage:</span>
+      <span id="range-rows"></span>
+    </div>
+  </div>
+
+  <div id="page-head">
+    <div class="running-header" id="running-header"></div>
+    <div class="masthead-fields">
+      <span class="fill-field">Name: <input id="f-name" autocomplete="name"></span>
+      <span class="fill-field">Course/Semester: <input id="f-course" class="narrow"></span>
+      <span class="fill-field">Instructor: <input id="f-instructor" class="narrow"></span>
+      <span class="fill-field">Date: <input id="f-date" class="auto-date" autocomplete="off"></span>
+    </div>
+    <div class="title-block">
+      <span class="empty-note" id="reading-title" hidden></span>
+    </div>
+  </div>
+
+  <div class="annotation-grid">
+    <div class="grid-heading">
+      <span></span>
+      <span class="col-h">Annotatable text</span>
+      <span class="col-h notes-h">Notes</span>
+    </div>
+    <div class="grid-body">
+      <div class="text-pane" id="text-pane">
+        <div id="line-rows"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="notes-pane">
+        <div id="notes-block" contenteditable="true" spellcheck="false"
+             aria-label="Notes"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-footer">
+    <span><span id="page-count">–</span> pages</span>
+  </div>
+</div>
+
+<script src="assets/data-source.js"></script>
+<script src="assets/vendor/fontkit.umd.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/pdf-fonts.js"></script>
+<script src="assets/pdf.js"></script>
+<script src="assets/reader.js"></script>
+</body>
+</html>

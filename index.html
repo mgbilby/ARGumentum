@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGumentum — Annotated Reading Generator for Greco-Roman Classics</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="alternate icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<div class="page-wrap wide">
+  <div class="hero">
+    <h1><a href="index.html" title="ARGumentum home">ARGumentum</a></h1>
+    <p class="tagline">Annotated Reading Generator for Greco-Roman Classics</p>
+  </div>
+
+  <div class="panel selector-panel">
+    <div class="panel-head">
+      <h2 class="section-h">Generate a Reading to Annotate</h2>
+    </div>
+    <div class="corpus-row">
+      <span class="corpus-line">
+        <label for="sel-corpus">Choose corpus:</label>
+        <select id="sel-corpus" class="placeholder" aria-label="corpus">
+          <option value="class list">class list</option>
+          <option value="entire">entire</option>
+        </select>
+        <select id="sel-subsets" class="placeholder" aria-label="subset" hidden>
+          <option value="">subset</option>
+        </select>
+        <span class="empty-note" id="corpus-note" hidden>class list files unavailable</span>
+      </span>
+    </div>
+    <p class="select-hint">Select an author, work, and passage start and end points:</p>
+    <div class="selector-block">
+      <p class="empty-note" id="selector-status">Loading index…</p>
+      <div class="selector-area">
+        <div class="selector-cols">
+          <div class="selector-line" id="selector-line">
+        <select id="sel-author" class="placeholder" data-placeholder="author" aria-label="author"><option value="">author</option></select>
+        <select id="sel-work" class="placeholder" data-placeholder="work" aria-label="work" disabled><option value="">work</option></select>
+        <select id="sel-lang" class="placeholder" data-placeholder="lang" aria-label="lang" disabled><option value="">lang</option></select>
+        <select id="sel-ed" class="placeholder" data-placeholder="ed" aria-label="ed" disabled><option value="">ed</option></select>
+          <span id="extent-row1"></span>
+          <button class="add-range-btn" id="sel-add" title="Add another selection" disabled>+</button>
+          </div>
+          <div id="extra-rows"></div>
+        </div>
+      </div>
+      <div class="panel-subhead">
+        <span class="jump-inline"><em>or jump directly to a text with a&nbsp;&nbsp;</em>
+          <input id="urn-jump" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="CTS_URN" aria-label="Jump directly to a text by CTS URN">
+          <span id="urn-jump-list" class="urn-jump-list" hidden></span>
+        </span>
+      </div>
+      <div class="options-row">
+        <label>paper
+          <select id="paper-size" aria-label="Paper size">
+            <option value="letter">8.5×11</option>
+            <option value="a4">A4</option>
+          </select></label>
+        <label>line spacing
+          <select id="spacing-select" aria-label="Line spacing">
+            <option value="1.0">single</option>
+            <option value="1.15">1.15</option>
+            <option value="1.5" selected>1.5</option>
+            <option value="2.0">double</option>
+          </select></label>
+        <label>text font
+          <select id="text-font-select" aria-label="Text font size">
+            <option value="11">11pt</option>
+            <option value="12" selected>12pt</option>
+            <option value="13">13pt</option>
+          </select></label>
+        <label>notes font
+          <select id="notes-font-select" aria-label="Notes font size">
+            <option value="8">8pt</option>
+            <option value="9">9pt</option>
+            <option value="10" selected>10pt</option>
+            <option value="11">11pt</option>
+            <option value="12">12pt</option>
+            <option value="14">14pt</option>
+          </select></label>
+      </div>
+      <div class="open-row">
+        <button class="ghost-btn primary" id="sel-open" disabled>generate pdf</button>
+      </div>
+      <div id="passage-list" class="passage-list" hidden></div>
+    </div>
+  </div>
+
+  <div class="panel offline-panel">
+    <h2 class="section-h">Offline access</h2>
+    <p>Texts come from <a href="https://github.com/mgbilby/PerseusTSV">PerseusTSV</a> and are cached in your browser as you read.</p>
+    <p class="offline-controls">
+      <button class="ghost-btn" id="offline-btn"
+              title="Download source texts for offline use"
+              aria-label="Download source texts for offline use">Download</button>
+      <span class="offline-after">stores the index and every available source text so
+        the app keeps working without a connection.</span>
+      <span class="empty-note" id="offline-status"></span>
+    </p>
+  </div>
+
+  <footer class="site-footer">
+    Texts courtesy of Perseus Digital Library / Open Greek &amp; Latin,
+    © 2026 Tufts University, <a href="https://github.com/mgbilby/PerseusTSV/blob/public/LICENSE.md">CC BY-SA</a><br>
+    ARGumentum reading environment © 2026, Mark G. Bilby, <a href="LICENSE.md">CC BY-SA</a>
+  </footer>
+</div>
+
+<script src="assets/data-source.js"></script>
+<script src="assets/vendor/fontkit.umd.min.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/pdf-fonts.js"></script>
+<script src="assets/pdf.js"></script>
+<script src="assets/generate.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
